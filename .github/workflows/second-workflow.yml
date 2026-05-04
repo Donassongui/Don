@@ -1,0 +1,17 @@
+name: "Workflow B"
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du repo
+        uses: actions/checkout@v4
+
+      - name: Récupérer les mises à jour
+        run: |
+          git pull origin main
+          echo " Mises à jour récupérées !"
